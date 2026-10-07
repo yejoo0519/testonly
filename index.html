@@ -362,6 +362,7 @@
     <button class="tab active" onclick="switchTab('info', this)">정보</button>
     <button class="tab" onclick="switchTab('guide', this)">공략 &amp; 가이드</button>
     <button class="tab" onclick="switchTab('calculator', this)">계산기</button>
+    <button class="tab" onclick="switchTab('ci', this)">CI 보정 계산</button>
     <button class="tab" onclick="switchTab('convenience', this)">편의성</button>
     <button class="tab" id="tab-admin" onclick="switchTab('admin', this)" style="display:none">⚙️ 어드민</button>
   </nav>
@@ -456,6 +457,16 @@
               <div class="card-desc">3팀 × 3마리 · 최종 스탯 · EVAL · 비벨</div>
             </div>
           </a>
+        </div>
+      </section>
+
+      <!-- 테스트 서버 전용: CI(전투 지수) 보정 계산 -->
+      <section class="category" id="cat-ci">
+        <div class="cat-head"><h3>CI 보정 계산</h3><span class="meta">· 2개 메뉴 · 테스트</span></div>
+        <p style="margin:-8px 0 0;font-size:12px;line-height:1.6;color:var(--text3)">기존 비밸(체×공×방)과 전투 지수 CI(체×공×(방+21))로 각각 최적 세팅을 찾아 나란히 비교합니다. CI는 비교용 지표이며 승률이나 인게임 공식 수치가 아닙니다.</p>
+        <div class="cards">
+          <a href="./combat-index-test/combat-index-test.html?tab=single" class="card"><span class="icon-tile sky">단일</span><div class="card-body"><div class="card-title">CI 보정 · 단일 드래곤</div><div class="card-desc">등급 · 6타입 · 버프별 비밸 최대 vs CI 최대 · TOP 10</div></div></a>
+          <a href="./combat-index-test/combat-index-test.html?tab=team" class="card"><span class="icon-tile sky">3인</span><div class="card-body"><div class="card-title">CI 보정 · 길드전 3인조</div><div class="card-desc">장신구·펜던트·젬 공유 · 세 마리 합계 정확 최적화</div></div></a>
         </div>
       </section>
 
