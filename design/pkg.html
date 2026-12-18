@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ko" data-theme="dark">
+<head>
+  <meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'none'; connect-src 'self' https://raw.githubusercontent.com https://yejoo0519.github.io/img/; img-src 'self' data: blob: https://raw.githubusercontent.com https://yejoo0519.github.io/img/; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' blob:; font-src 'self' data:; worker-src 'self' blob:"><script src="db-first.js"></script><link rel="preload" as="font" href="db-font.woff2" crossorigin>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>패키지 복각 · 드래곤빌리지1 도감</title>
+  <meta name="description" content="드래곤빌리지 공식 공지에서 확인한 드래곤 패키지 판매 이력과 복각 주기, 관련 공지 모음">
+  <link id="theme-css" rel="stylesheet" href="./theme-dark.css">
+  <script src="./theme.js"></script>
+  <link rel="stylesheet" href="./ui.css">
+  <link rel="stylesheet" href="./pkg.css">
+  
+<link rel="stylesheet" href="db.css"></head>
+<body class="u">
+  <div class="u-app">
+    <main class="u-wrap full">
+      <div class="pkg-wrap">
+        <header class="pkg-heading">
+          <div><p class="pkg-eyebrow">OFFICIAL NOTICE ARCHIVE</p><h1>패키지 복각</h1><p class="pkg-sub">판매 기록을 모아, 다음 만남을 살펴보세요.</p></div>
+          <a class="pkg-button" href="https://www.dragonvillage.net/notice" target="_blank" rel="noopener noreferrer">공식 공지 ↗</a>
+        </header>
+        <div id="syncStatus" class="pkg-sync" aria-live="polite">공식 공지 기록을 불러오는 중…</div>
+        <section id="stats" class="pkg-stats" aria-label="판매 이력 요약"></section>
+        <section id="currentSales" class="pkg-current" aria-label="공식 판매 일정" hidden></section>
+        <section class="pkg-content">
+          <div class="pkg-toolbar">
+            <div class="pkg-tabs" role="tablist" aria-label="보기 선택">
+              <button id="historyTab" data-tab="history" role="tab" aria-selected="true" aria-controls="results" class="on">드래곤 판매 이력</button>
+              <button id="noticesTab" data-tab="notices" role="tab" aria-selected="false" aria-controls="results" tabindex="-1">관련 공지</button>
+            </div>
+            <label class="pkg-search"><span class="pkg-sr">드래곤 또는 공지 검색</span><input id="query" type="search" placeholder="드래곤 · 공지 검색" autocomplete="off"></label>
+          </div>
+          <div class="pkg-filters">
+            <div id="historyFilters" class="pkg-chips" aria-label="판매 기록 필터">
+              <button data-filter="all" class="on" aria-pressed="true">전체</button>
+              <button data-filter="repeat" aria-pressed="false">복각 기록</button>
+              <button data-filter="once" aria-pressed="false">1회 판매</button>
+            </div>
+            <label id="sortLabel" class="pkg-sort">정렬 <select id="sort"><option value="recent">최근 판매순</option><option value="name">이름순</option><option value="count">판매 횟수순</option><option value="estimate" selected>복각일 빠른순</option></select></label>
+            <span id="resultCount" class="pkg-muted" aria-live="polite"></span>
+          </div>
+          <div id="results" role="tabpanel" aria-labelledby="historyTab"><div class="pkg-empty">기록을 불러오는 중입니다.</div></div>
+          <nav id="pagination" class="pkg-pagination" aria-label="공지 페이지" hidden></nav>
+        </section>
+        <p class="pkg-note">판매 기간이 확인되는 회차는 판매일을, 기간이 불명확한 판매 안내는 공지일을 기준으로 표시합니다. 구성 이미지에서 확인한 드래곤도 포함하며, 이름이나 날짜를 확인할 수 없는 공지는 ‘관련 공지’에서 원문을 볼 수 있습니다. 예상 복각일은 확인된 판매 간격의 중앙값을 더한 참고값으로, 확정 일정이 아닙니다.</p>
+        <details class="pkg-method"><summary>기록과 예상일은 어떻게 계산하나요?</summary><p>같은 드래곤의 판매 안내 공지가 직전 공지와 3개월 미만 간격이면 한 회차로 묶고, 3개월 이상이면 별도 회차로 집계합니다. 판매일이 확인되지 않으면 공지일을 사용하며, 상세 이력에 공지 기준임을 표시합니다. 서로 다른 판매 회차가 2회 이상이면 판매일 또는 공지일을 기준으로 회차 간 간격의 중앙값을 구합니다. 예상일이 지나도 다음 주기로 자동 연장하지 않으며, 마지막 판매일 또는 판매 안내 공지일로부터 30개월(2년 + 6개월) 동안 재판매가 확인되지 않은 항목은 예상일을 표시하지 않습니다. 가격은 원문에서 확인한 회차에만 표시합니다. 새 공지는 매일 자동 확인하며, 구성 이미지에만 있는 정보는 원문 확인 후 추가됩니다.</p></details>
+      </div>
+    </main>
+  </div>
+  <dialog id="detail" class="pkg-dialog" aria-labelledby="detailTitle"><div id="detailBody"></div></dialog>
+  <noscript><p>패키지 기록을 보려면 JavaScript를 활성화해 주세요. <a href="https://www.dragonvillage.net/notice">공식 공지사항 보기</a></p></noscript>
+  <script src="./dragons.js"></script>
+  <script src="./pkg-data.js"></script>
+  <script src="./ui.js"></script>
+  <script>UI.shell({page:'pkg',title:'패키지 복각',sub:'공식 공지 기반 판매 이력'});</script>
+  <script src="./pkg-app.js"></script>
+<script src="db-icons.js"></script><script src="db-list.js"></script><script src="db-main.js"></script></body>
+</html>

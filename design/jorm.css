@@ -1,0 +1,75 @@
+.jorm{max-width:1300px;padding:24px!important;color:var(--text);font-family:system-ui,sans-serif}.jorm h1{font-size:25px}.jorm h2{font-size:18px;margin:0 0 16px}.jorm h3{font-size:14px;margin:22px 0 12px}.jorm p{font-size:13px;line-height:1.75}.jorm .muted,.jorm small{color:var(--text2)}.jorm-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.jorm section{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:20px;margin:0 0 16px;min-width:0}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.jorm label{display:block;font-size:12px;color:var(--text2)}.jorm input:not([type=checkbox]),.jorm select{width:100%;min-width:0;background:var(--bg);color:var(--text);border:1px solid var(--border3);border-radius:6px;padding:10px;margin-top:6px;font:inherit;font-size:14px}.jorm button{background:var(--bg3);color:var(--text);border:1px solid var(--border3);border-radius:7px;padding:10px 12px;font:inherit;font-size:13px;cursor:pointer}.jorm button:hover{border-color:var(--accent)}.jorm button:disabled{opacity:.6;cursor:wait}.jorm .check{display:flex;align-items:center;gap:8px;margin:16px 0}.jorm input[type=checkbox]{accent-color:var(--accent);width:18px;height:18px}.jorm details{margin-top:16px;font-size:13px}.jorm summary{cursor:pointer;color:var(--accent)}.spirit-row{display:grid;grid-template-columns:40px 1fr 1fr;align-items:center;gap:8px;margin-bottom:10px}.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.toolbar input{flex:1;min-width:160px!important}.toolbar select{width:120px}.acc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-height:350px;overflow:auto;margin-top:12px}.acc-item{display:flex!important;gap:8px;align-items:center;padding:10px;border:1px solid var(--border);border-radius:7px;cursor:pointer}.acc-item:has(:checked){border-color:var(--accent);background:var(--accent-bg)}.acc-item img{width:28px;height:28px;object-fit:contain}.acc-item small{display:block;margin-top:5px}.chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.chips button{font-size:12px}.runbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:18px 0 26px}.runbar #run{background:var(--accent);color:var(--bg);font-weight:700}.runbar span{font-size:13px}.j-result{border-top:1px solid var(--border);padding:20px 0}.j-result header{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}.j-metrics{display:flex;gap:25px;flex-wrap:wrap}.j-metrics small{display:block;font-size:11px}.j-metrics strong{font-size:23px;color:var(--accent)}.j-gear{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;font-size:13px;margin-top:14px;line-height:1.8}.j-gear small{display:block}.hp{color:#d6a637}.atk{color:#e87979}.def{color:#6ba4e1}.jorm [hidden]{display:none!important}.jorm fieldset{border:0;padding:0;margin:0}@media(max-width:760px){.jorm{padding:14px!important}.jorm-grid{grid-template-columns:1fr}.jorm section{padding:14px}.acc-grid{grid-template-columns:1fr}.j-metrics strong{font-size:20px}.j-gear{grid-template-columns:1fr}.runbar #run{flex:1}}
+
+/* Keep selection rows and their images mounted, and reserve chip space. */
+.jorm #selectedAcc{height:88px;overflow:auto;align-content:flex-start;flex-shrink:0;overflow-anchor:none}
+.jorm #selectedAcc:empty::before{content:'선택한 장신구가 여기에 표시됩니다.';color:var(--text2);font-size:12px;padding:10px 0}
+.jorm .acc-grid{height:350px;overflow-anchor:none;align-content:start}
+.jorm .acc-item{min-height:64px}
+
+.jorm{--sf:var(--bg2);--sf2:var(--bg3);--bd:var(--border);--dim:var(--text2);--gold:var(--accent);--hpc:#d6a637;--atc:#e87979;--dfc:#6ba4e1}
+.j-input-tabs{display:flex;gap:6px;margin:20px 0 14px;flex-wrap:wrap}.j-input-tabs button[aria-pressed=true]{border-color:var(--accent);color:var(--accent);background:var(--accent-bg)}
+.jorm [data-input-panel]{max-width:100%;min-height:380px}.jorm [data-input-panel=basic]>.fields{grid-template-columns:repeat(3,minmax(0,1fr))}
+.jorm .j-choice-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0}.j-choice-grid small{display:block;margin-top:6px;font-size:11px}
+.j-pendant{border:1px solid var(--border);border-radius:8px;padding:12px;margin:10px 0}.j-pendant header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.jorm #spirits{max-width:740px}.jorm #spPresets{margin-bottom:12px}.jorm .champ-sp-row button{padding:8px}.jorm .champ-sp-row{min-height:48px}
+.jorm .runbar{padding:14px;background:var(--bg2);border:1px solid var(--border);border-radius:9px}
+@media(max-width:760px){.jorm [data-input-panel=basic]>.fields{grid-template-columns:repeat(2,minmax(0,1fr))}.jorm .j-choice-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.j-input-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.j-input-tabs button{padding:10px 5px}.jorm .champ-sp-row{gap:4px}.jorm .champ-value{font-size:11px}}
+
+.j-type-tabs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin:20px 0}.j-type-tabs button{text-align:left;min-width:0}.j-type-tabs strong,.j-type-tabs small{display:block;margin-top:6px}.j-type-tabs button[aria-pressed=true]{border-color:var(--accent);background:var(--accent-bg)}
+.jorm .j-result{border:1px solid var(--border);border-radius:12px;padding:18px;margin-bottom:14px;background:var(--bg)}.j-result h3{margin:4px 0}.j-metrics>div:not(.primary) strong{font-size:17px;color:var(--text2)}
+.j-final-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:var(--bg2);border-radius:8px;padding:14px;margin-top:16px}.j-final-stats small{display:block;font-size:11px}.j-final-stats b{font-size:21px}
+.j-stat-chip{display:inline-block;margin:3px 5px 3px 0;padding:4px 8px;background:var(--bg2);border-radius:5px}.j-spirit-result{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}.j-gear>div{padding:10px;border:1px solid var(--border);border-radius:8px}
+.jorm .prob{color:#9fd18b}.jorm .j-gear .sub{display:block;font-size:12px;color:var(--text2)}
+@media(max-width:760px){.j-type-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}.j-type-tabs button:first-child{grid-column:1/-1}.jorm .j-result{padding:12px}.j-metrics{gap:12px}.j-final-stats b{font-size:18px}}
+.jorm .fields+.fields{margin-top:12px}
+
+.jorm .j-boss-toggle{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:20px 0 0;max-width:640px}
+.jorm .j-boss-toggle button{display:flex;align-items:center;gap:12px;padding:8px 14px 8px 8px;text-align:left;font-size:15px;font-weight:700;opacity:.6}
+.jorm .j-boss-toggle button img{width:44px;height:44px;border-radius:8px;flex-shrink:0;filter:grayscale(.7)}
+.jorm .j-boss-toggle button small{display:block;font-size:11px;font-weight:400;color:var(--text2)}
+.jorm .j-boss-toggle button[aria-pressed=true]{opacity:1;border-color:var(--accent);background:var(--accent-bg)}
+.jorm .j-boss-toggle button[aria-pressed=true] img{filter:none}
+.jorm .j-boss-toggle button[data-boss=corrupted][aria-pressed=true]{border-color:#b07ae0;background:rgba(176,122,224,.12)}
+.jorm .j-field-help{display:block;margin-top:6px;font-size:11px}
+@media(max-width:760px){.jorm .j-boss-toggle button{font-size:13px;gap:8px;padding:6px 8px 6px 6px}.jorm .j-boss-toggle button img{width:36px;height:36px}}
+.jorm .j-rank{font-style:normal;font-size:11px;font-weight:700;color:var(--accent);margin-right:6px}
+.jorm .j-rank-head{display:flex;align-items:center;gap:10px}.jorm .j-rank-head h3{margin:0}
+.jorm .j-rank-badge{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:30px;padding:0 10px;border-radius:15px;background:var(--bg3);border:1px solid var(--border3);font-weight:800;font-size:14px;color:var(--text)}
+.jorm .j-result.j-top{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+.jorm .j-result.j-top .j-rank-badge{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.jorm .j-topn{display:flex;align-items:center;gap:8px;font-size:13px}.jorm .j-topn select{width:auto;margin:0;padding:8px}
+@media(max-width:760px){.jorm .j-topn{flex:1 1 100%}}
+/* ===== 공통 개편 (세팅 · 배치 · 직접 계산기): 구역마다 색으로 구분 ===== */
+.g-dragon{--g:#9aa4b2}.g-gem{--g:#b48cf2}.g-acc{--g:#4fd1c5}.g-pend{--g:#e8b84a}.g-pot{--g:#f28cb4}.g-ench{--g:#8fd07a}.g-col{--g:#a3b8d6}.g-pen{--g:#f08a7a}.g-spirit{--g:#f0915a}.g-place{--g:#6ba4e1}
+[data-panel=basic],[data-input-panel=basic]{--g:#9aa4b2}[data-panel=accessory],[data-input-panel=accessory]{--g:#4fd1c5}[data-panel=pendant],[data-input-panel=pendant]{--g:#e8b84a}[data-panel=spirit],[data-input-panel=spirit]{--g:#f0915a}[data-panel=place],[data-input-panel=place]{--g:#6ba4e1}
+.jx-head{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:14px}.jx-head h1{margin:0 0 4px}.jorm .jx-head p{margin:0;font-size:12px}
+.jorm .jx-head .j-boss-toggle{margin:0;flex:0 1 460px}.jorm .jx-head .j-boss-toggle button{padding:6px 12px 6px 6px;font-size:14px}.jorm .jx-head .j-boss-toggle button img{width:36px;height:36px}
+.jorm .jx-head .jx-boss-one{grid-template-columns:1fr;flex:0 0 240px}
+.jx-pick{display:grid;grid-template-columns:auto repeat(2,minmax(0,1fr));align-items:stretch;gap:8px;margin:0 0 14px;max-width:none}
+.jx-pick>span{align-self:center;font-size:13px;font-weight:700;color:var(--text2);padding-right:4px}
+.jorm .jx-pick button{text-align:left;padding:10px 14px;background:var(--bg2);border:1px solid var(--border3);border-radius:9px;opacity:1}
+.jx-pick b{display:block;font-size:14px}.jx-pick small{display:block;margin-top:2px;font-size:11px;color:var(--text2)}
+.jorm .jx-pick button[aria-pressed=true]{border-color:var(--accent);background:var(--accent-bg)}.jorm .jx-pick button[aria-pressed=true] b{color:var(--accent)}
+.jx .j-input-tabs{display:flex;gap:6px;margin:0;flex-wrap:wrap}
+.jorm.jx .j-input-tabs button{position:relative;padding:10px 16px 10px 26px;border-radius:9px 9px 0 0;border-bottom:0;background:var(--bg2);color:var(--text2);font-weight:700}
+.jorm.jx .j-input-tabs button::before{content:"";position:absolute;left:11px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--g)}
+.jorm.jx .j-input-tabs button[aria-pressed=true]{color:var(--g);border-color:var(--g);background:linear-gradient(color-mix(in srgb,var(--g) 14%,transparent),color-mix(in srgb,var(--g) 14%,transparent)),var(--bg2)}
+.jorm.jx [data-input-panel]{border-top:3px solid var(--g);border-top-left-radius:0}.jorm.jx [data-input-panel]>h2{color:var(--g)}
+.jx-groups{display:grid;gap:10px;margin:10px 0}.jx-groups-2{grid-template-columns:repeat(2,minmax(0,1fr))}.jx-groups-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.jx .jx-group{border:1px solid var(--border);border-left:3px solid var(--g);border-radius:9px;background:var(--bg);padding:12px 14px;min-width:0}
+.jx [data-input-panel]>.jx-group{margin:10px 0}
+.jorm .jx-group h3{margin:0 0 8px;font-size:12px;font-weight:800;color:var(--g)}
+.jx .fields.jx-2{grid-template-columns:repeat(2,minmax(0,1fr))}.jx .fields.jx-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.jorm .jx-note{font-size:12px;margin:8px 0 0;line-height:1.55}
+@media(max-width:760px){.jx-groups-2,.jx-groups-3{grid-template-columns:1fr}.jx .fields.jx-3{grid-template-columns:repeat(3,minmax(0,1fr))}.jorm .jx-head .j-boss-toggle{flex:1 1 100%}
+.jx-pick{grid-template-columns:repeat(2,minmax(0,1fr))}.jx-pick>span{grid-column:1/-1}.jorm .jx-pick button{padding:8px 10px}
+.jx .j-input-tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:3px}.jorm.jx .j-input-tabs button{padding:9px 4px 9px 18px;font-size:12px}.jorm.jx .j-input-tabs button::before{left:7px;width:6px;height:6px;margin-top:-3px}}
+/* 정령 입력 압축 (세팅 · 배치) */
+.jx .spirit-option-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0 0}
+.jx .champ-sp-row,.jx .legacy-sp-row{flex-wrap:nowrap;padding:6px 8px;gap:5px}
+.jx .champ-sp-row>span:first-child,.jx .legacy-sp-row>span:first-child{flex:0 0 auto;width:34px;padding:0;margin:0;border:0}
+.jx .champ-chip{min-width:30px;min-height:28px;padding:2px 6px}.jx .champ-value{font-size:12px}.jx .spirit-bonus{margin-top:8px}
+.jx .spirit-mode{margin:8px 0 0}.jorm.jx .spirit-mode button{padding:6px 10px;font-size:12px}
+@media(max-width:760px){.jx .spirit-option-grid{grid-template-columns:1fr}.jorm .jx-pick button{min-width:0}.jx-pick small{white-space:normal}
+.jorm.jx .j-input-tabs button{padding:9px 2px 9px 14px;font-size:11px;min-width:0;white-space:nowrap}.jorm.jx .j-input-tabs button::before{left:5px}}
+.jx .champ-sp-row>span:first-child,.jx .legacy-sp-row>span:first-child,.jc .champ-sp-row>span:first-child,.jc .legacy-sp-row>span:first-child{width:auto;min-width:34px;white-space:nowrap}
