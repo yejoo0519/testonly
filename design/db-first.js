@@ -11,7 +11,7 @@
   window.__previewStore=isolated('localStorage')
   window.__previewSession=isolated('sessionStorage')
   const p=new URL(location.href),v=p.searchParams.get('v')||__previewStore.getItem('version')
-  window.dbVersion=x=>{let s=['a','b','c'].includes(x)?x:'a';__previewStore.setItem('version',s)
+  window.dbVersion=x=>{let s=['a','b','c','d','e'].includes(x)?x:'a';__previewStore.setItem('version',s)
    document.documentElement.dataset.look=s;document.documentElement.dataset.theme=s==='b'?'dark':'light'}
   dbVersion(v)
   document.documentElement.dataset.route=(location.pathname.split('/').pop()||'index.html').replace('.html','')

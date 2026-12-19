@@ -3,7 +3,7 @@
 const root=document.documentElement, $=(s,x=document)=>x.querySelector(s), $$=(s,x=document)=>[...x.querySelectorAll(s)], route=root.dataset.route, store=__previewStore, url=new URL(location.href),q=url.searchParams, list=window.DBList;
 let look=root.dataset.look;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
-const icon=(s,z=21)=>`<svg aria-hidden="true" width="${z}" height="${z}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">${DBIcon[s]||DBIcon.Sparkles}</svg>`
+const icon=(s,z=21)=>`<svg aria-hidden="true" width="${z}" height="${z}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">${s==='ChevronRight'?'<path d="m9 6 6 6-6 6"/>':DBIcon[s]||DBIcon.Sparkles}</svg>`
 const cats=[
  ['info','정보','BookOpen','드래곤과 아이템의 능력치를 찾아보세요.'],
  ['guide','공략 & 가이드','ScrollText','육성부터 레이드 조합까지'],
@@ -37,29 +37,92 @@ let title=links[ix]?.[1]||({guide_view:'공략 읽기',login:'로그인',registe
 const cat=cats.find(c=>c[0]===tab),link=k=>{let [n,params]=k.split('?');let us=new URLSearchParams(params);us.set('v',look);return n+'.html?'+us.toString()}
 const dir=t=>'directory?tab='+t,href=k=>'href="'+link(k)+'"',pic=(id,st='adult')=>'dragon/'+id+'/'+st+'.webp',thumb=id=>'dragon/'+id+'/profile/4.png',img=(src,alt='',cl='')=>`<img class="${cl}" alt="${esc(alt)}" src="${src}">`
 const short={0:'초월 등급표',1:'드래곤 도감',12:'정령 계산',13:'정령 고점',14:'길드전',15:'콜로세움',16:'챔피언대전',17:'루키대전',18:'요르문간드',19:'내 스펙',24:'정령 뽑기',10:'레이드',20:'길드'}
-function color(i,n=22){return `<span class="db-tag db-t${links[i][4]}">${icon(links[i][2],n)}</span>`}
+function color(i,n=22){if(plain())return "";return `<span class="db-tag db-t${links[i][4]}">${icon(links[i][2],n)}</span>`}
 let fav=()=>{try{return JSON.parse(store.getItem('pins'))||[12,14,0,1]}catch{return [12,14,0,1]}}
 function pin(i){return `<button type="button" class="db-pin" aria-label="${esc(links[i][1])} 즐겨찾기" data-pin="${i}" aria-pressed="${fav().includes(i)}">${icon('Star',19)}</button>`}
 function section(t,r='',k=''){return `<div class="db-heading"><h2>${t}</h2>${r?k?`<a ${href(k)}>${r}</a>`:`<button data-do="pins">${icon('Pencil',14)} ${r}</button>`:''}</div>`}
 function entry(i,compact=false){
  const [n,t,,s,,m]=links[i]
- return `<div class="db-entry${compact?' tiny':''}"><a class="db-entry-link" ${href(n)}>${color(i)}<span><strong>${t}${i===15?'<i class="db-new">NEW</i>':''}</strong>${compact?'':'<small>'+s+'</small>'}</span></a>${pin(i)}${!compact&&m?`<div class="db-modes">${m.map(([k,a])=>`<a ${href(k)}>${a}</a>`).join('')}</div>`:''}</div>`
+ return `<div class="db-entry${compact?' tiny':''}"><a class="db-entry-link" ${href(n)}>${color(i)}<span><strong>${t}${i===15&&!plain()?'<i class="db-new">NEW</i>':''}</strong>${compact?'':'<small>'+s+'</small>'}</span></a>${pin(i)}${!compact&&m?`<div class="db-modes">${m.map(([k,a])=>`<a ${href(k)}>${a}</a>`).join('')}</div>`:''}</div>`
 }
 let logo=`<a ${href('index')} class="db-logo" aria-label="디비룡 홈"><svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true"><path fill="currentColor" d="M3 5Q3 2 7 3L19 5L29 1L28 8Q35 12 34 21L33 26Q31 32 23 33L12 32Q2 29 2 19Z"/><path d="M12 6L17 13L23 11L27 6L27 14Q31 18 30 22L27 27Q25 29 20 28L13 25L10 21L5 21L10 18L5 13L13 14Z" fill="var(--logoEye)"/><path d="M16 17L22 19L20 22L17 21Z" fill="currentColor"/><circle cx="26" cy="23" r="1.3" fill="currentColor"/></svg><b>디비룡</b></a>`
 const tabs=()=>cats.map(([t,n,ic])=>`<a class="${tab===t?'is-current':''}" ${href(dir(t))}>${icon(ic,18)}${n}</a>`).join('')
 const variant=()=>`<div class="db-design" aria-label="디자인 시안">${['a','b','c'].map((v,i)=>`<button type="button" title="${['검색형','계산기형','도감형'][i]}" data-look="${v}" aria-pressed="${look===v}">${v.toUpperCase()}</button>`).join('')}</div>`
 const btn=(name,ic,action)=>`<button type="button" class="db-icon" aria-label="${name}" title="${name}" data-do="${action}">${icon(ic,22)}</button>`
+const plain=()=>look==='d'||look==='e',inNav=isHome||route==='directory'
+const stripName=i=>i===12?'정령':i===13?'정령 고점':links[i][1].replace(/ 계산기$/,'').replace(' 시뮬레이터','')
+const flatName=t=>t==='공략 & 가이드'?'공략':t
+const plainHead=()=>`<a class="s-logo" ${href('index')} aria-label="디비룡 홈">디비룡</a>`
+function plainTop(){
+ let sub=ix===12?'정령 계산기':title,choice=isCalc?`<button class="s-title" data-do="calcs" aria-label="${sub}, 다른 계산기 선택">${sub}${icon('ChevronDown',17)}</button>`:`<span class="s-title">${sub}</span>`
+ return `<header class="db" id="db-head"><div class="db-inner">${plainHead()}${inNav?`<button class="s-q" data-do="search" aria-label="검색">${icon('Search',18)}<span>드래곤 · 메뉴 검색</span></button>`:`${choice}${btn('검색','Search','search')}`}${btn('전체 메뉴','Menu','menu')}</div></header>`
+}
+function optionLinks(i){
+ const [key,label,,, ,modes]=links[i]
+ return `<div class="s-row"><a ${href(key)} class="s-label">${stripName(i)}${!modes?icon('ChevronRight',16):''}</a>${modes?`<div class="s-modes">${modes.map(([k,a])=>`<a ${href(k)} aria-label="${stripName(i)} ${a}">${a}</a>`).join('')}</div>`:''}</div>`
+}
+let currentCat=inNav?(cats.find(c=>c[0]===q.get('tab'))?.[0]||tab||'calc'):'';
+const idsBy=k=>links.map((_,i)=>i).filter(i=>group(i)===k);
+function sGroup(k,all=false){
+ let label=cats.find(c=>c[0]===k)[1],ids=idsBy(k);
+ let items=ids.map(i=>{
+ let [key,t,,caption,,m]=links[i]
+ if(m||k==='calc')return optionLinks(i)
+ return `<a class="s-row s-info" ${href(key)}><span>${t}${!all?`<small>${caption}</small>`:''}</span>${icon('ChevronRight',16)}</a>`
+ }).join('')
+ return `<section class="s-block s-${k}" id="part-${k}">${all||k==='calc'?`<div class="s-labels"><h2>${k==='calc'&&!all?'계산기':label}</h2>${k==='calc'?`<a ${href('my')}>내 스펙 관리 ${icon('ChevronRight',15)}</a>`:''}</div>`:''}<div class="s-rows">${items}</div></section>`
+}
+function sTabs(all){
+ return `<nav class="s-tabs" aria-label="메뉴 분류">${cats.map(([k,t])=>`<a data-cat="${k}" ${all?`href="#part-${k}"`:href(dir(k))} ${k===currentCat?'aria-current="true"':''}>${flatName(t)}</a>`).join('')}</nav>`
+}
+function minimalHome(){
+ let arr=fav(),all=look==='e'&&isHome
+ if(all)currentCat='info'
+ return `<div class="s-home">${sTabs(all)}
+ <div class="s-fav"><div class="s-labels"><h2>즐겨찾기</h2><button data-do="pins">${icon('Pencil',14)}편집</button></div>
+ <div class="s-quick">${arr.length?arr.map(i=>`<a ${href(links[i][0])}>${short[i]||links[i][1]}</a>`).join(''):`<button data-do="pins">자주 쓰는 메뉴 추가</button>`}</div></div>
+ <div id="s-index">${all?cats.map(([k])=>sGroup(k,true)).join(''):sGroup(currentCat)}</div>
+ <a class="s-log" ${href('patchnote')}><span>업데이트</span>콜로세움 계산기 추가<time>12.18</time></a></div>`
+}
+function minimalSheet(kind){
+ let dlg=$('#db-dialog'),isMenu=kind==='menu'
+ if(dlg.open)dlg.close()
+ let controls=`<div class="s-select"><a ${href('simple')}>시안 비교</a><button data-look="d" aria-pressed="${look==='d'}">탭형</button><button data-look="e" aria-pressed="${look==='e'}">목록형</button></div>`
+ dlg.innerHTML=`<div class="db-dh"><b>${isMenu?'전체 메뉴':'계산기 선택'}</b>${btn('닫기','X','close')}</div><div class="db-dbody">${isMenu?`<a class="s-row s-info" ${href('index')}>홈${icon('House',18)}</a>`:''}${sGroup('calc',false)}${isMenu?cats.filter(c=>c[0]!=='calc').map(([k])=>sGroup(k,true)).join('')+`<div class="s-rows">${[28,29,30,31].map(i=>optionLinks(i)).join('')}</div>`+controls:''}</div>`
+ dlg.showModal();dlg.scrollTop=0
+}
+function setCat(k,save){
+ currentCat=k
+ $$('.s-tabs a').forEach(a=>{if(a.dataset.cat===k)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})
+ if(look==='e'&&isHome)return
+ $('#s-index').innerHTML=sGroup(k)
+ if(save){let u=new URL(location.href);u.searchParams.set('tab',k);history.pushState(null,'',u)}
+ window.scrollTo(0,0)
+}
+if(inNav){
+ document.addEventListener('click',e=>{let a=e.target.closest('.s-tabs a');if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
+ e.preventDefault()
+ if(look==='e'&&isHome){$('#part-'+a.dataset.cat).scrollIntoView({block:'start'});setCat(a.dataset.cat,false);return}
+ setCat(a.dataset.cat,true)
+ })
+ addEventListener('popstate',()=>{if(plain()&&!(look==='e'&&isHome))setCat(new URL(location.href).searchParams.get('tab')||tab||'calc',false)})
+ addEventListener('scroll',()=>{if(look!=='e'||!isHome)return;let k=cats.filter(([id])=>$('#part-'+id)?.getBoundingClientRect().top<135).at(-1)?.[0]||'info'
+ if(scrollY+innerHeight>=document.documentElement.scrollHeight-3&&scrollY>1)k='sim'
+ if(k!==currentCat)setCat(k,false)},{passive:true})
+}
+
 function shell(){
  $('#db-head')?.remove();$('#db-bottom')?.remove();$('#db-intro')?.remove();
- document.body.insertAdjacentHTML('afterbegin',`<header class="db" id="db-head"><div class="db-inner">${logo}<nav class="db-wide">${tabs()}</nav>${variant()}${btn('검색','Search','search')}${btn('전체 메뉴','Menu','menu')}</div></header>`)
+ document.body.insertAdjacentHTML('afterbegin',plain()?plainTop():`<header class="db" id="db-head"><div class="db-inner">${logo}<nav class="db-wide">${tabs()}</nav>${variant()}${btn('검색','Search','search')}${btn('전체 메뉴','Menu','menu')}</div></header>`)
  const bottom=[['index','홈','House',isHome],['dex','도감','BookOpen',route==='dex'],[dir('calc'),'계산기','Calculator',tab==='calc'],['my','내 스펙','UserRound',route==='my'],['#menu','전체','LayoutGrid',false]]
- document.body.insertAdjacentHTML('beforeend',`<nav class="db" id="db-bottom">${bottom.map(([k,t,ic,on])=>`<a ${k[0]==='#'?'href="#menu" data-do="menu"':href(k)} class="${on?'is-current':''}">${icon(ic,22)}<span>${t}</span></a>`).join('')}</nav>`)
+ if(!plain()||!inNav)document.body.insertAdjacentHTML('beforeend',`<nav class="db" id="db-bottom">${bottom.map(([k,t,ic,on])=>`<a ${k[0]==='#'?'href="#menu" data-do="menu"':href(k)} class="${on?'is-current':''}">${icon(ic,22)}<span>${t}</span></a>`).join('')}</nav>`)
  if(!isHome&&route!=='directory'){
  let it=links[ix],m=it?.[5],visual=({12:706,13:677,14:1,15:726,16:727,17:274,18:664,19:715,24:624,1:709,8:432})[ix]
+ if(plain())visual=null
  let intro=`<div class="db" id="db-intro"><div class="db-intitle"><div>${cat?`<a class="db-crumb" ${href(dir(tab))}>${icon(cat[2],16)}${cat[1]}</a>`:'<span class="db-crumb">디비룡</span>'}<h1>${title}${ix>=0?pin(ix):''}</h1></div>${visual?img(pic(visual),'','db-emblem'):''}
  ${isCalc?`<button data-do="calcs" class="db-choose">${icon('LayoutGrid',16)} 계산기 변경</button>`:''}</div>
  ${m?`<div class="db-switch">${m.map(([k,t])=>`<a ${href(k)} class="${(ix===12?(k.includes('?')===(q.get('mode')==='dist')):k===route)?'is-current':''}">${t}</a>`).join('')}</div>`:''}</div>`
- $('#db-head').insertAdjacentHTML('afterend',intro)
+ if(plain()){let temp=document.createElement('template');temp.innerHTML=intro;temp.content.querySelector('.db-intitle').remove();$('#db-head').after(temp.content)}else $('#db-head').insertAdjacentHTML('afterend',intro)
  }
 }
 const topSearch=()=>`<button class="db-search" data-do="search">${icon('Search',21)}<span>드래곤 이름 또는 메뉴 검색</span><kbd>/</kbd></button>`
@@ -88,8 +151,8 @@ function directory(){
 }
 function guide(){
  const articles=[['드래곤빌리지 용어정리','기타',1],['증명의 탑 공략','시나리오',2],['이 드래곤 좋은건가요?','기타',3],['데삭작이란?','육성',4]]
- return `<a class="db-story db-bigstory" ${href('guide_view?id=1')}><span><small>입문 가이드</small><b>처음 만나는<br>드래곤빌리지 용어</b></span>${img(pic(21))}</a>
- <div class="db-pills">${['전체','기타','시나리오','육성'].map((g,j)=>`<button data-filter="${g}" class="${!j?'is-current':''}">${g}</button>`).join('')}</div><section class="db-lines">${articles.map(([s,t,i])=>`<a data-topic="${t}" ${href('guide_view?id='+i)}>${img(pic([1,274,726,9,6][i]))}<span><small>${t} · 기초</small><b>${s}</b></span><time>04.24</time></a>`).join('')}</section>${section('함께 보는 공략')}${cards([9,10,11])}`
+ return `${plain()?'':`<a class="db-story db-bigstory" ${href('guide_view?id=1')}><span><small>입문 가이드</small><b>처음 만나는<br>드래곤빌리지 용어</b></span>${img(pic(21))}</a>`}
+ <div class="db-pills">${['전체','기타','시나리오','육성'].map((g,j)=>`<button data-filter="${g}" class="${!j?'is-current':''}">${g}</button>`).join('')}</div><section class="db-lines">${articles.map(([s,t,i])=>`<a data-topic="${t}" ${href('guide_view?id='+i)}>${plain()?'':img(pic([1,274,726,9,6][i]))}<span><small>${t} · 기초</small><b>${s}</b></span><time>04.24</time></a>`).join('')}</section>${section('함께 보는 공략')}${cards([9,10,11])}`
 }
 
 function locked(){
@@ -104,12 +167,13 @@ function custom(){
  let el=$('#db-page');if(!el)return;
  el.className='db'
  let isAdmin=route==='admin'||route==='admin_users'||route==='gdgm'
- let data=isHome?home():route==='directory'?directory():route==='guide'?guide():route==='cham_auto'?locked():route==='patchnote'?
+ let data=plain()&&inNav?minimalHome():isHome?home():route==='directory'?directory():route==='guide'?guide():route==='cham_auto'?locked():route==='patchnote'?
  `<div class="db-box"><small>2026.12.18 · v0.1.17</small><h2>콜로세움 계산기 추가</h2><p>솔로와 태그를 지원합니다. 버프 없이 자동으로 조합을 찾거나 직접 세팅을 입력할 수 있습니다.</p>${entry(15)}<br><small>2026.11.10 · v0.1.16</small><h2>정령 배분 방식 추가</h2><p>타입을 나누거나 고정한 뒤 버프를 직접 지정해 비교할 수 있습니다.</p>${entry(12)}</div>`:
  `<div class="db-notice">${icon('Lock',18)}이 시안에서는 계정 연동과 실제 데이터 변경이 꺼져 있습니다.</div>${isAdmin&&route==='admin'?cards([33,34,32]):isAdmin?'<div class="db-box"><b>검색</b><input placeholder="이름 또는 ID" disabled><p>표시할 테스트 데이터가 없습니다.</p></div>':cards([19,14,8,1])}`
- el.innerHTML=data+`<footer class="db-end">디비룡 · made by 닉스 <span>v0.1.17 &nbsp; 디자인 ${look.toUpperCase()}</span></footer>`
+ el.innerHTML=data+`<footer class="db-end">디비룡 · made by 닉스 <span>v0.1.17 &nbsp; ${plain()?(look==='d'?'탭형':'목록형'):'디자인 '+look.toUpperCase()}</span></footer>`
 }
 function sheet(kind){
+ if(plain()&&['menu','calcs'].includes(kind))return minimalSheet(kind)
  let dlg=$('#db-dialog');if(dlg.open)dlg.close()
  let content='',heading=''
  if(kind==='search'){
@@ -227,7 +291,7 @@ document.addEventListener('click',e=>{
   $('button[data-calc-mode="'+(dist?'dist':'calc')+'"]')?.click();UI.task('spec')
   $$('.db-switch a').forEach(x=>x.classList.toggle('is-current',x===a));return
  }
- if(e.target.closest('.u-taskbar button')&&innerWidth<=900){requestAnimationFrame(()=>{if(scrollY>$('#db-intro').offsetHeight)scrollTo({top:$('#db-intro').offsetHeight})})}
+ if(e.target.closest('.u-taskbar button')&&innerWidth<=900){requestAnimationFrame(()=>{let h=$('#db-intro')?.offsetHeight||0;if(scrollY>h)scrollTo({top:h})})}
  let el=e.target.closest('[data-do],[data-pin],[data-dr],button[data-look],[data-filter],[data-sample]');if(!el||!el.closest('.db'))return
  e.preventDefault();const d=el.dataset
  if(d.look){change(d.look);return}
@@ -236,7 +300,7 @@ document.addEventListener('click',e=>{
  let pins=fav(),n=Number(d.pin)
  if(pins.includes(n))pins=pins.filter(p=>p!==n)
  else if(pins.length>=8){notify('최대 8개까지 선택할 수 있어요.');return}else pins.push(n)
- store.setItem('pins',JSON.stringify(pins));$$('.db [data-pin="'+n+'"]').forEach(b=>b.setAttribute('aria-pressed',pins.includes(n)));if(isHome)custom();return}
+ store.setItem('pins',JSON.stringify(pins));$$('.db [data-pin="'+n+'"]').forEach(b=>b.setAttribute('aria-pressed',pins.includes(n)));if(isHome||(plain()&&inNav))custom();return}
  if(d.filter||d.sample!==undefined){$$('button',el.parentElement).forEach(x=>x.classList.toggle('is-current',x===el));if(d.filter)$$('[data-topic]').forEach(r=>r.hidden=d.filter!=='전체'&&r.dataset.topic!==d.filter);else $('#db-sample').innerHTML=champ(+d.sample);return}
  if(d.do==='close')$('#db-dialog').close()
  else if(d.do==='jump'){if(scrollY<150&&$('.u-taskbar button[data-task="spec"]'))UI.task('spec');scrollTo({top:0,behavior:'smooth'})}

@@ -523,3 +523,153 @@ body.u .u-app .u-main .sec .sec-hd:has(.dragon-view-btn)>div{max-width:100%;flex
 .db .db-pin[aria-pressed=false]{color:var(--text4)!important}
 .db-choose{min-height:44px}
 }
+
+html:is([data-look=d],[data-look=e]){
+ --bg:white;--bg2:white;--bg3:#f4f6f7;--border:#e1e6e9;--border2:#e9edef;--border3:#c9d2d8;--text:#172126;--text2:#35434b;--text3:#5d6a73;--text4:#65737c;--accent:#007861;--brand:var(--accent);--round:9px;--little:7px;--shadow:none;--chip:#e9f6f2;--u-r:7px;--u-r-lg:9px;--head:white;--baseH:61px;--sp:16px;scroll-padding-top:112px}
+html[data-look=e]{--accent:#2459c6;--chip:#eff4ff;--bg3:#f5f6f8;--text:#161b24;--round:6px;--little:6px}
+.s-logo{font-size:23px!important;font-weight:870;letter-spacing:-.065em!important;white-space:nowrap;display:inline-flex;align-items:center;min-height:44px}
+.s-logo:after{content:"";display:block;align-self:center;margin:13px 0 0 3px;width:5px;height:5px;background:var(--accent);border-radius:50%}
+.s-title{display:flex;align-items:center;flex:1;min-width:0;font-weight:730;font-size:17px!important;gap:4px;min-height:44px;letter-spacing:-.038em!important}
+.s-title:before{content:"";height:17px;width:1px;background:var(--border);margin:0 10px 0 9px}
+.s-title svg{color:var(--text3)}
+.db .s-q{margin-left:auto;width:min(430px,60%);display:flex;align-items:center;gap:9px;padding:0 13px;background:var(--bg3);border-radius:8px;color:var(--text3);font-size:15px;min-height:44px;text-align:left}
+.s-tabs,.s-labels,.s-labels a,.s-labels button,.s-row,.s-label,.s-modes,.s-modes a,.s-quick a,.s-log,.s-select{display:flex;align-items:center}
+.s-tabs{position:sticky;top:var(--baseH);background:var(--head);z-index:21;border-bottom:1px solid var(--border);justify-content:space-between}
+.s-tabs a{position:relative;display:grid;place-items:center;color:var(--text3);min-height:48px;min-width:45px;font-weight:580;font-size:16px;letter-spacing:-.035em;flex:1}
+.s-tabs a[aria-current]{color:var(--accent);font-weight:770}
+.s-tabs a[aria-current]:after{content:'';position:absolute;inset:auto 5% -1px;height:2px;background:currentColor}
+.s-labels{justify-content:space-between;min-height:46px}
+.s-labels h2{font-size:18px;font-weight:730;letter-spacing:-.045em}
+.s-labels button,.s-labels a{min-height:44px;gap:5px;font-size:14px;color:var(--text3);font-weight:550;padding:0 2px}
+.s-labels a{color:var(--accent);gap:1px;font-weight:640}
+.s-fav{margin:16px 0 21px}
+.s-quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:3px}
+.s-quick a,.s-quick button{min-height:48px;justify-content:center;text-align:center;background:var(--bg3);font-size:15px;border-radius:var(--little);font-weight:620;letter-spacing:-.035em;overflow-wrap:anywhere;word-break:normal;padding:4px 2px}
+.s-quick button{grid-column:1/-1}
+.s-rows{border-top:1px solid var(--border);display:grid}
+.s-row{border-bottom:1px solid var(--border2);min-height:62px;gap:4px;justify-content:space-between;line-height:1.35}
+.s-label,.s-info{font-weight:610;font-size:16px;letter-spacing:-.035em!important}
+.s-label{flex:1;align-self:stretch;justify-content:space-between;line-height:1.45}
+.s-info{gap:8px;padding:12px 0}
+.s-info small{display:block;color:var(--text3);font-weight:430;font-size:14px;margin-top:4px}
+.s-modes{gap:6px}
+.s-modes a{justify-content:center;padding:0 14px;min-width:62px;min-height:44px;border:1px solid var(--border);border-radius:var(--little);font-size:15px;font-weight:570;color:var(--text2);background:var(--bg2)}
+.s-row svg{color:var(--text4);margin-right:4px}
+.s-log{margin-top:25px;min-height:48px;gap:12px;font-size:14px!important;color:var(--text2)!important}
+.s-log span{color:var(--accent);font-weight:680}
+.s-log time{margin-left:auto;font-variant-numeric:tabular-nums}
+.s-select{gap:8px;margin-top:24px}
+.s-select a{margin-right:auto;font-size:14px;color:var(--text3)}
+.s-select button{font-weight:630;padding:0 14px;min-height:44px;border-radius:8px;font-size:14px;background:var(--bg3)}
+.s-select button[aria-pressed=true]{color:var(--accent);background:var(--chip)}
+.db-dbody .s-block{margin:8px 0 20px}
+.db-dbody .s-info{min-height:48px}
+.db-dbody .s-row{min-height:54px}
+.db .s-quick a:is(:hover,:focus-visible),.db .s-modes a:is(:hover,:focus-visible){color:var(--accent);background:var(--chip);border-color:var(--accent)}
+.db :is(.s-info,.s-label,.s-tabs a):hover{color:var(--accent)}
+html[data-look=e] .s-quick{gap:0;border:1px solid var(--border);border-radius:var(--little)}
+html[data-look=e] .s-quick a{background:transparent;position:relative}
+html[data-look=e] .s-quick a:not(:nth-child(4n+1)):before{content:'';position:absolute;left:0;width:1px;top:30%;height:40%;background:var(--border)}
+html[data-look=e] .s-quick a:hover{color:var(--accent)}
+html[data-look=e][data-route=index] .s-home .s-block{margin:0 0 22px}
+html[data-look=e][data-route=index] .s-home .s-block:not(.s-calc) .s-rows{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px}
+html[data-look=e][data-route=index] .s-home .s-info{min-height:52px;font-size:15px;font-weight:540;gap:1px}
+html[data-look=e][data-route=index] .s-home .s-info svg{margin-right:0;width:14px;color:#98a2b2}
+html[data-look=e] .s-modes a{border:0;background:var(--bg3)}
+html[data-look=e] .s-modes a:hover{background:var(--chip);color:var(--accent)}
+html[data-look=e] .s-row:has(.s-modes){min-height:56px}
+html[data-look=e] .s-sim .s-row:has(.s-modes){grid-column:1/-1}
+html:is([data-look=d],[data-look=e]) #db-head{backdrop-filter:none}
+html:is([data-look=d],[data-look=e]) .db-inner{height:calc(var(--baseH) - 1px);gap:4px}
+html:is([data-look=d],[data-look=e]) .db-inner .db-icon{width:44px;height:44px;flex:none;color:var(--text)}
+html:is([data-look=d],[data-look=e]) .db-inner .db-icon:last-child{margin-right:-9px}
+html:is([data-look=d],[data-look=e]):is([data-route=index],[data-route=directory]) #db-head{border-color:transparent}
+html:is([data-look=d],[data-look=e]):is([data-route=index],[data-route=directory]) .db-inner,html:is([data-look=d],[data-look=e]):is([data-route=index],[data-route=directory]) #db-page{max-width:810px}
+html:is([data-look=d],[data-look=e]):is([data-route=index],[data-route=directory]) body{padding-bottom:env(safe-area-inset-bottom)!important}
+html:is([data-look=d],[data-look=e]) #db-intro{padding:0;margin-top:12px}
+html:is([data-look=d],[data-look=e]) .db-switch{border:0;padding:3px;gap:3px;border-radius:9px;margin-bottom:2px}
+html:is([data-look=d],[data-look=e]) .db-switch a{font-weight:650;min-height:44px;box-shadow:none;color:var(--text3);border-radius:7px;font-size:15px}
+html:is([data-look=d],[data-look=e]) .db-switch a.is-current{color:var(--accent);box-shadow:0 1px 3px #2139491c}
+html:is([data-look=d],[data-look=e]) body.u .u-app .u-taskbar{top:var(--baseH);gap:0;margin-bottom:12px;box-shadow:none}
+html:is([data-look=d],[data-look=e]) body.u .u-app .u-taskbar button{min-height:46px;background:none;font-size:15px;font-weight:560;border-bottom-width:2px}
+html:is([data-look=d],[data-look=e]) body.u .u-app .u-taskbar button.on{font-weight:720}
+html:is([data-look=d],[data-look=e]) body.u .u-app .sec{box-shadow:none}
+html:is([data-look=d],[data-look=e]) body.u .u-app .sec-hd{background:var(--bg2);font-weight:700}
+html:is([data-look=d],[data-look=e]) body.u .u-app .sec .sec-bd{box-shadow:none}
+html:is([data-look=d],[data-look=e]) body.u .u-app :is(#sp-bd,#peak-spirit) .champ-sp-row{gap:6px;background:var(--bg2);border:0;padding:4px 0;margin:0;border-radius:0}
+html:is([data-look=d],[data-look=e]) body.u .u-app :is(#sp-bd,#peak-spirit) .champ-sp-row button{min-height:44px;border-radius:7px;min-width:36px;border-color:var(--border)}
+html:is([data-look=d],[data-look=e]) body.u .u-app :is(#sp-bd,#peak-spirit) .champ-sp-row button:not(.on-hp,.on-atk,.on-def,.on,[aria-pressed=true]){background:var(--bg3);color:var(--text2)}
+html:is([data-look=d],[data-look=e]) body.u .u-app #sp-bd .sp-preset-grid{gap:6px;margin-bottom:10px}
+html:is([data-look=d],[data-look=e]) body.u .u-app #sp-bd .sp-preset-grid button{min-height:44px;border-radius:7px;font-size:14px}
+html:is([data-look=d],[data-look=e]) body.u .u-app #sp-bd .sp-preset-grid button:not(.on,.active,[aria-pressed=true]){background:var(--bg2);color:var(--text2)}
+html:is([data-look=d],[data-look=e]) .db-end{margin-top:20px;font-size:13px}
+html:is([data-look=d],[data-look=e]) #db-dialog .db-entry{border-radius:0;border:none;border-bottom:1px solid var(--border);padding:6px 0;box-shadow:none}
+html:is([data-look=d],[data-look=e]) #db-dialog .db-dbody{padding-top:4px}
+html:is([data-look=d],[data-look=e]) #db-dialog .db-dbody .db-pin{width:44px;height:44px}
+html:is([data-look=d],[data-look=e]) .db-dock,html:is([data-look=d],[data-look=e]) #db-bottom{box-shadow:none}
+html:is([data-look=d],[data-look=e]) .db-dock button,html:is([data-look=d],[data-look=e]) .db-dock .db-short-home{min-width:44px}
+html:is([data-look=d],[data-look=e]) .db-dock .db-run{font-weight:670}
+html:is([data-look=d],[data-look=e]) #db-intro+.u-app,html:is([data-look=d],[data-look=e]) #db-head+.u-app,html:is([data-look=d],[data-look=e]) #db-head+#db-page:not(:has(.s-home)),html:is([data-look=d],[data-look=e]) #db-intro+#db-page{margin-top:14px}
+html:is([data-look=d],[data-look=e]) body.u .u-app:has(.u-taskbar){margin-top:0!important}
+html:is([data-look=d],[data-look=e]) .db-pills{margin-top:12px}
+html:is([data-look=d],[data-look=e]) .db-box,html:is([data-look=d],[data-look=e]) .db-card-grid .db-entry{box-shadow:none}
+html[data-look=e] .db-switch{background:none;gap:6px;padding:0;margin-bottom:3px}
+html[data-look=e] .db-switch a{border:1px solid var(--border);font-weight:610}
+html[data-look=e] .db-switch .is-current{box-shadow:none;border-color:var(--accent);background:var(--chip)}
+@media(min-width:901px){
+ .s-tabs a{min-height:52px;font-size:17px}
+ .s-rows .s-row{padding-inline:6px}
+ .s-home .s-labels{min-height:55px}
+ .s-labels h2{font-size:20px}
+ .s-modes a{min-width:90px}
+ html:is([data-look=d],[data-look=e]) .db-switch{max-width:520px;margin:17px 0}
+ html:is([data-look=d],[data-look=e]) .u-app .u-taskbar button{padding:12px 20px}
+ html:is([data-look=d],[data-look=e]) .s-title{font-size:20px!important}
+}
+@media(max-width:900px){
+ html:is([data-look=d],[data-look=e]) body.u .u-app .u-taskbar button{font-size:14px;min-width:0;padding-inline:4px}
+ html:is([data-look=d],[data-look=e]) body.u .u-app .u-taskbar{max-width:100%}
+ html:is([data-look=d],[data-look=e]) body.u .u-app .u-taskbar[hidden]{display:none!important}
+ html:is([data-look=d],[data-look=e]) .u-app,html:is([data-look=d],[data-look=e]) .db-inner,html:is([data-look=d],[data-look=e]) #db-page,html:is([data-look=d],[data-look=e]) #db-intro{width:min(100% - 32px,720px)}
+ html:is([data-look=d],[data-look=e]) body.u .u-app .sec .sec-hd{padding:12px}
+ html:is([data-look=d],[data-look=e]) body.u .u-app .sec .sec-bd{padding:12px}
+ html:is([data-look=d],[data-look=e]) .db-inner .s-q{margin-left:10px;flex:1}
+ .s-tabs a{flex:0 1 auto;padding:0 2px;font-size:15px}
+ .s-tabs a[aria-current]:after{inset-inline:0}
+ .s-fav{margin:10px 0 17px}
+ .s-quick a{font-size:14px}
+ .s-modes a{padding-inline:12px;min-width:55px}
+}
+@media(max-width:370px){
+ .s-tabs a,.s-modes a,.db .s-q{font-size:14px}
+ .s-modes a{padding:0 8px;min-width:46px}
+ .s-quick a{font-size:13px}
+ .s-logo{font-size:20px!important}
+ .s-title{font-size:15px!important;gap:1px}
+ .s-title:before{margin:0 6px}
+ .s-label,.s-info{font-size:15px}
+ html:is([data-look=d],[data-look=e]) .db-inner{gap:0}
+ html:is([data-look=d],[data-look=e]) .db-inner .s-q{margin-left:8px}
+ html:is([data-look=d],[data-look=e]) body.u .u-app .u-taskbar button{font-size:13px}
+ .s-rows{column-gap:8px!important}
+ .s-log{gap:5px}
+}
+
+html:is([data-look=d],[data-look=e]) #db-intro:empty{display:none}
+html:is([data-look=d],[data-look=e]) body.u .u-app :is(#sp-bd,#peak-spirit) .champ-sp-row>span:first-child{width:40px;white-space:nowrap}
+html:is([data-look=d],[data-look=e]) body.u .u-app .sp-preset-grid button .sp-preset-desc{color:var(--text3);font-size:13px}
+html:is([data-look=d],[data-look=e]) body.u .u-app #sp-bd .sp-preset-name{font-size:14px}
+html:is([data-look=d],[data-look=e]) body.u .u-app :is(#sp-bd,#peak-spirit) .champ-sp-row button{font-weight:600;font-size:15px}
+html:is([data-look=d],[data-look=e]) .db .s-quick a{word-break:keep-all}
+html:is([data-look=d],[data-look=e]) .db .s-quick a:active{background:var(--chip)}
+html[data-look=e][data-route=index] .s-home .s-block:not(.s-calc) .s-info svg{display:none}
+html[data-look=e][data-route=index] #part-sim{min-height:calc(100dvh - 280px)}
+html:is([data-look=d],[data-look=e]) .db .s-rows .s-label:only-child svg{margin-right:7px}
+html:is([data-look=d],[data-look=e]) .db .s-rows .s-labels svg{color:inherit}
+html:is([data-look=d],[data-look=e]) .db-dbody .s-block:not(.s-calc) .s-row{font-size:15px}
+html:is([data-look=d],[data-look=e]) .db-dock .db-icon,html:is([data-look=d],[data-look=e]) .db-dock .db-short-home{min-width:44px!important}
+html:is([data-look=d],[data-look=e]) .db .s-labels a{font-size:14px}
+html:is([data-look=d],[data-look=e]) .db .s-labels h2{font-weight:730}
+html:is([data-look=d],[data-look=e]) .db .s-modes a{padding-inline:13px}
+@media(max-width:365px){html:is([data-look=d],[data-look=e]) .db .s-modes a{padding-inline:8px}}
+@media(min-width:901px){html:is([data-look=d],[data-look=e]) .db-dbody .s-modes a{min-width:56px}}
